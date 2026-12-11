@@ -13,7 +13,7 @@ EN = dict(
     description="Handwritten notes on iPad, iPhone and Mac. Search your handwriting, PDFs to study on, pages that grow as you write, live sync through your own iCloud Drive. Free, no ads, no account.",
     og_description="Free, no ads, no account. PDFs to study on, handwriting search, sync through your own iCloud Drive.",
     ld_description="Free handwritten notes app for iPad, iPhone and Mac. No ads, no account, no subscription. PDFs to study on, handwriting search, sync through your own iCloud Drive.",
-    currency="USD", nav=("Features", "Questions", "Support", "Get"), other=("Italiano", "it/"),
+    currency="USD", nav=("Features", "Questions", "Compare", "Support", "Get"), other=("Italiano", "it/"),
     h1="Handwrite everything.",
     sub="Free on iPad, iPhone and Mac. No ads, no account.",
     hero_alt=("A handwritten note about derivatives on iPad", "The same note on iPhone"),
@@ -94,7 +94,7 @@ IT = dict(
     description="Appunti scritti a mano su iPad, iPhone e Mac. Cerca nella tua scrittura, PDF su cui studiare, pagine che crescono mentre scrivi, sync dal vivo con il tuo iCloud Drive. Gratis, senza pubblicità, senza account.",
     og_description="Gratis, senza pubblicità, senza account. PDF su cui studiare, ricerca nella scrittura a mano, sync con il tuo iCloud Drive.",
     ld_description="App gratuita per appunti scritti a mano su iPad, iPhone e Mac. Senza pubblicità, senza account, senza abbonamento. PDF su cui studiare, ricerca nella scrittura a mano, sync con il tuo iCloud Drive.",
-    currency="EUR", nav=("Funzioni", "Domande", "Assistenza", "Ottieni"), other=("English", ""),
+    currency="EUR", nav=("Funzioni", "Domande", "Confronto", "Assistenza", "Ottieni"), other=("English", ""),
     h1="Scrivi tutto a mano.",
     sub="Gratis su iPad, iPhone e Mac. Senza pubblicità, senza account.",
     hero_alt=("Una nota scritta a mano sulle derivate su iPad", "La stessa nota su iPhone"),
@@ -256,8 +256,9 @@ def page(t):
     <div class="links">
       <a href="#features">{e(nav[0])}</a>
       <a href="#questions">{e(nav[1])}</a>
-      <a href="{up}{t["support"][0]}">{e(nav[2])}</a>
-      <a class="get" href="{t["store"]}">{e(nav[3])}</a>
+      <a href="{up}{t["compare"][0]}">{e(nav[2])}</a>
+      <a href="{up}{t["support"][0]}">{e(nav[3])}</a>
+      <a class="get" href="{t["store"]}">{e(nav[4])}</a>
     </div>
   </div>
 </nav>
