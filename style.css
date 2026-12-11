@@ -83,7 +83,7 @@ p { margin: 0; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 0; box-shadow: none;
 }
 .pics.split img + img { clip-path: inset(0 0 0 50%); }
-.tiles img[src$="pdf-dark.jpg"] { object-position: left bottom; }
+.tiles img[src$="pdf-dark.jpg"] { object-position: center top; }
 .tiles figcaption { margin-top: 18px; }
 .tiles h3, .private h3 { font-size: 21px; line-height: 1.19; letter-spacing: 0.011em; font-weight: 600; }
 .tiles p { color: var(--secondary); margin-top: 6px; }
@@ -158,3 +158,37 @@ hr { border: 0; border-top: 0.5px solid var(--separator); margin: 48px 0; }
 
 /* Compare page: the store link after the answers. */
 .get-line { margin-top: 40px; font-size: 19px; font-weight: 600; }
+
+/* The hero as the store's first picture: the photo edge to edge, the words on its dark bottom. */
+.hero.photo { position: relative; padding: 0; background: #000; color: #f5f5f7; }
+.hero.photo img.photo { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: cover; object-position: center 35%; }
+.hero.photo .over { position: absolute; left: 0; right: 0; bottom: 6%; padding: 0 22px; }
+.hero.photo .sub { color: #a1a1a6; }
+.devices-band .devices { margin-top: 56px; }
+
+/* The same note on a 14-inch MacBook Pro, an 11-inch iPad Pro and an iPhone, at their real sizes: the picture is 50 cm
+   across, so 1% of its width is 5 mm (padding and margins count in its width). Standing on one line, the Mac behind. */
+.lineup { position: relative; max-width: 980px; margin: 64px auto 0; height: 0; padding-bottom: 50%; }
+.lineup img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.lineup .screen { position: relative; overflow: hidden; background: #000; }
+.lineup .mac { position: absolute; left: 33%; bottom: 0; width: 62.5%; }                        /* 31.3 cm */
+.lineup .mac .lid { background: #0d0d0f; border-radius: 2.9% / 4.2%; padding: 1.1% 1.1% 2.1%; box-shadow: inset 0 0 0 1px #48484d; }
+.lineup .mac .screen { aspect-ratio: 3024 / 1964; border-radius: 1.4% / 2.1%; }
+.lineup .mac .notch { position: absolute; top: 0; left: 50%; width: 10.5%; height: 3.3%; transform: translateX(-50%); background: #0d0d0f; border-radius: 0 0 20% 20% / 0 0 55% 55%; }
+.lineup .mac .base { position: relative; height: 0; padding-bottom: 1.6%; margin: 0 -1.2%; background: linear-gradient(#e5e5ea, #aeaeb2 65%, #8e8e93); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.lineup .mac .base::before { content: ""; position: absolute; top: 0; left: 50%; width: 15%; height: 40%; transform: translateX(-50%); background: #c7c7cc; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.lineup .ipad { position: absolute; left: 0; bottom: 0; width: 35.5%; background: #0d0d0f; border-radius: 10% / 7.2%; padding: 1.2%; box-shadow: inset 0 0 0 1px #48484d; }   /* 17.8 cm */
+.lineup .ipad .screen { aspect-ratio: 1668 / 2420; border-radius: 7.3% / 5%; }
+.lineup .iphone { position: absolute; right: 0; bottom: 0; width: 14.3%; background: #0d0d0f; border-radius: 18% / 8.6%; padding: 0.35%; box-shadow: inset 0 0 0 1px #48484d; }   /* 7.2 cm */
+.lineup .iphone .screen { aspect-ratio: 1206 / 2622; border-radius: 16.5% / 7.6%; }
+.lineup .iphone .island { position: absolute; top: 1.26%; left: 50%; width: 31.3%; height: 4.2%; transform: translateX(-50%); background: #000; border-radius: 999px; }
+
+/* The sync panel and three iPhones in one row, one height (owner 2026-12-11: "more compact"). */
+.row { display: flex; justify-content: center; align-items: flex-end; gap: 18px; margin: 56px auto 0; height: 440px; }
+.row .shot { height: 100%; width: auto; }
+.row .panel { border-radius: 22px; }
+@media (max-width: 734px) { .row { height: auto; flex-wrap: wrap; } .row .shot { height: 300px; } }
+/* Read, search, organize: three square frames in one row (owner 2026-12-11). */
+.tiles.square { margin-top: 56px; }
+.tiles.square .pics { aspect-ratio: 1; }
+.tiles.square img[src$="organize.jpg"] { object-position: center top; }

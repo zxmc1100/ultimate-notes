@@ -17,30 +17,27 @@ EN = dict(
     h1="Handwrite everything.",
     sub="Free on iPad, iPhone and Mac. No ads, no account.",
     hero_alt=("A handwritten note about derivatives on iPad", "The same note on iPhone"),
+    photo_alt="Writing notes with Apple Pencil on iPad in Ultimate Notes", lineup_alt=("The same handwritten note open on Mac", "The note on iPad, under the floating bar", "The note on iPhone"), devices_h="Your handwriting, on every device.",
     chapters=[
         dict(h="Every tool in one bar.",
              p=["Pens, highlighter, eraser, lasso, ruler and your colors, in the title bar. Tap a tool again for its thickness, line and colors.",
                 "Hold the pen still at the end of a stroke for a clean line, circle or arrow. Scribble over something to delete it."],
-             img=("bar.jpg", "The pen bar over a handwritten note"),
-             tiles=[([("ink-light.jpg", "Handwritten notes on derivatives in black on white paper"), ("ink-dark.jpg", "The same notes in white on dark paper")], "One pen for light and dark", "Black on white, white on black, automatically. Highlights dim on dark paper."),
-                    ([("paste.jpg", "A handwritten line circled by the lasso, with a Paste button beside it")], "Copy and paste anything", "Lasso your writing and paste it in another note, or on another of your devices."),
-                    ([("text.jpg", "A typed exam plan with the text bar below it")], "Type where you write", "Text boxes anywhere on the page, or a whole page in Text mode.")]),
+             img=("ipad-bar.jpg", "The slim pen bar floating over handwritten notes"),
+             tiles=[([("ink-light.jpg", "Handwritten lecture notes in black on white paper"), ("ink-dark.jpg", "The same notes in white on dark paper")], "One pen for light and dark", "Black on white, white on black, automatically. Highlights dim on dark paper."),
+                    ([("lasso.jpg", "Handwritten lines circled by the lasso, with its menu")], "Copy and paste anything", "Lasso your writing and paste it in another note, or on another of your devices.")]),
         dict(h="PDFs made for studying.",
              p=["Turn lecture slides or a whole book into pages to write on. Side notes give every slide room for your own."],
-             img=("pdf-side.jpg", "A lecture PDF with handwritten side notes"),
-             tiles=[([("pdf-contents.jpg", "The Contents window listing chapters and a bookmark beside handwritten notes")], "Chapters and bookmarks", "In Contents, and kept as chapters when you share a PDF."),
-                    ([("pdf-dark.jpg", "A lecture slide shown dark, with a highlight and handwritten side notes")], "Easy on the eyes at night", "Darken PDFs turns white slides dark, without touching the file.")]),
-        dict(h="Read like a book. Find anything.",
-             p=["Read mode puts pages side by side. Search finds words in typed text, in PDFs, and in what you wrote by hand, read on your device."],
-             img=("read-find.jpg", "Read mode with the found words marked"),
-             tiles=[([("find-handwriting.jpg", "Searching for tangent finds the word in handwritten notes")], "Search your handwriting", "Apple’s text recognition reads it on your device. Nothing leaves it.")]),
-        dict(h="Organized your way.",
-             p=["Quick Notes for anything, folders for your subjects, groups inside them. Drop one note on another to make a group, and type >> to link a note, a group or a bookmark."],
-             img=("organize.jpg", "Folders and groups of notes"), narrow=True),
+             img=("pdf-workbook.jpg", "Handwritten solutions and highlights on a PDF workbook"),
+             tiles=[([("pdf-contents.jpg", "Navigate's window with Contents and Overview, listing the chapters of a PDF workbook")], "Chapters, bookmarks and every page, in one window", "Navigate: Contents and Overview together."),
+                    ([("pdf-dark.jpg", "A lecture slide shown dark, with a highlight and handwritten side notes")], "Dark PDFs at night", "Darken PDFs turns white slides dark, without touching the file.")]),
+        dict(h="Read, search, organize.", square=True,                  # three side by side, each with its title (owner 2026-12-11)
+             tiles=[([("read.jpg", "Read mode in the Paper look, with the Reading window open")], "Read in comfort", ""),
+                    ([("find-handwriting.jpg", "Searching for space finds the word three times in handwritten notes")], "Search your handwriting", ""),
+                    ([("organize.jpg", "Folders and groups of notes")], "Organized your way", "")]),
         dict(h="Sync that just works.",
              p=["Your notes on iPad, iPhone and Mac through your own iCloud Drive: no sign-up, nothing to host, nothing to pay.",
                 "On the same Wi‑Fi or hotspot, a change arrives in about a second, even on the page you have open."],
-             img=("sync.jpg", "The sync panel listing an iPhone nearby"), narrow=True,
+             img=("sync-panel.jpg", "The sync panel listing an iPhone nearby"),
              phones=[("hero-phone.jpg", "A note on iPhone"), ("phone-dark.jpg", "The same note in dark mode on iPhone"),
                      ("phone-venice.jpg", "A photo with a handwritten caption on iPhone")]),
     ],
@@ -57,14 +54,20 @@ EN = dict(
                    ("Scribble to delete", "Scribble over something and it’s gone."),
                    ("Apple Pencil double-tap", "The eraser or your last tool, as set in your iPad’s Apple Pencil settings."),
                    ("Finger or mouse", "Write without an Apple Pencil too."),
+                   ("Type anywhere", "Text boxes anywhere on the page, or a whole page of text in Text mode."),
+                   ("Highlighter, three ways", "Freehand, along a straight line, or filling a shape you drew, in the shade you pick."),
                    ("Layers", "Bring pictures, text or lassoed ink over the others, or send them under.")]),
         ("PDFs", [("Side notes", "Room beside every slide for your own notes."),
                   ("Chapters and bookmarks", "In Contents, and kept when you share as PDF."),
-                  ("Read mode", "Pages side by side, like a book, with find."),
+                  ("Read mode", "Paper, E-ink or Night, warmer or dimmer, the bar hidden. Pages side by side, with find."),
+                  ("Books", "EPUB books become notes, with their chapters and links."),
+                  ("Notes from other apps", "Goodnotes, Notability and Xournal++ files come in with their handwriting as ink to edit."),
                   ("Dark PDFs", "White slides turn dark at night."),
                   ("PDF copies in Files", "Each note can keep a PDF of itself, readable anywhere.")]),
         ("Find and organize", [("Search everything", "Folders, notes and the words in them: typed, in PDFs, written by hand."),
                                ("Links between notes", "Type >> to link a note, a group or a bookmark."),
+                               ("Navigate", "Contents and every page in one window. Hold a spot to bookmark or link it."),
+                               ("Select several", "Move or delete many notes at once."),
                                ("Widgets", "Your latest note, or all of them, on the Home Screen."),
                                ("Recycle Bin", "Deleted notes wait 60 days, on every device.")]),
         ("Everywhere", [("iPad, iPhone and Mac", "The same app and the same tools on each."),
@@ -98,30 +101,27 @@ IT = dict(
     h1="Scrivi tutto a mano.",
     sub="Gratis su iPad, iPhone e Mac. Senza pubblicità, senza account.",
     hero_alt=("Una nota scritta a mano sulle derivate su iPad", "La stessa nota su iPhone"),
+    photo_alt="Appunti scritti con Apple Pencil su iPad in Ultimate Notes", lineup_alt=("La stessa nota scritta a mano aperta su Mac", "La nota su iPad, sotto la barra sospesa", "La nota su iPhone"), devices_h="La tua scrittura, su ogni dispositivo.",
     chapters=[
         dict(h="Ogni strumento in una barra.",
              p=["Penne, evidenziatore, gomma, lazo, righello e i tuoi colori, nella barra del titolo. Tocca di nuovo uno strumento per spessore, linea e colori.",
                 "Tieni ferma la penna alla fine di un tratto per una linea, un cerchio o una freccia puliti. Scarabocchia sopra qualcosa per cancellarlo."],
-             img=("bar.jpg", "La barra delle penne sopra una nota scritta a mano"),
-             tiles=[([("ink-light.jpg", "Appunti scritti a mano sulle derivate, neri su carta bianca"), ("ink-dark.jpg", "Gli stessi appunti, bianchi su carta scura")], "Una penna per chiaro e scuro", "Nero su bianco, bianco su nero, in automatico. Gli evidenziatori si attenuano sulla carta scura."),
-                    ([("paste.jpg", "Una riga scritta a mano cerchiata dal lazo, con il pulsante Incolla accanto")], "Copia e incolla tutto", "Prendi la tua scrittura con il lazo e incollala in un'altra nota, o su un altro dei tuoi dispositivi."),
-                    ([("text.jpg", "Un piano d'esame scritto con la tastiera, con la barra del testo sotto")], "Scrivi con la tastiera dove scrivi a mano", "Caselle di testo ovunque sulla pagina, o una pagina intera in Modalità testo.")]),
+             img=("ipad-bar.jpg", "La barra delle penne sottile, sospesa sopra appunti scritti a mano"),
+             tiles=[([("ink-light.jpg", "Appunti di lezione scritti a mano, neri su carta bianca"), ("ink-dark.jpg", "Gli stessi appunti, bianchi su carta scura")], "Una penna per chiaro e scuro", "Nero su bianco, bianco su nero, in automatico. Gli evidenziatori si attenuano sulla carta scura."),
+                    ([("lasso.jpg", "Righe scritte a mano cerchiate dal lazo, con il suo menu")], "Copia e incolla tutto", "Prendi la tua scrittura con il lazo e incollala in un'altra nota, o su un altro dei tuoi dispositivi.")]),
         dict(h="PDF fatti per studiare.",
              p=["Trasforma le slide di una lezione o un libro intero in pagine su cui scrivere. Le note a lato danno a ogni slide spazio per le tue."],
-             img=("pdf-side.jpg", "Un PDF di una lezione con note a lato scritte a mano"),
-             tiles=[([("pdf-contents.jpg", "La finestra Sommario con capitoli e un segnalibro accanto ad appunti scritti a mano")], "Capitoli e segnalibri", "Nel Sommario, e tenuti come capitoli quando condividi un PDF."),
-                    ([("pdf-dark.jpg", "Una slide di una lezione resa scura, con un evidenziatore e note a lato scritte a mano")], "Riposante per gli occhi di sera", "Scurisci i PDF rende scure le slide bianche, senza toccare il file.")]),
-        dict(h="Leggi come un libro. Trova tutto.",
-             p=["La Modalità lettura mette le pagine affiancate. La ricerca trova le parole nel testo digitato, nei PDF e in quello che hai scritto a mano, letto sul dispositivo."],
-             img=("read-find.jpg", "Modalità lettura con le parole trovate segnate"),
-             tiles=[([("find-handwriting.jpg", "La ricerca di tangent trova la parola negli appunti scritti a mano")], "Cerca nella scrittura a mano", "Il riconoscimento del testo di Apple la legge sul tuo dispositivo. Niente esce da lì.")]),
-        dict(h="Organizzato a modo tuo.",
-             p=["Note rapide per tutto, cartelle per le tue materie, gruppi al loro interno. Trascina una nota su un'altra per fare un gruppo, e scrivi >> per collegare una nota, un gruppo o un segnalibro."],
-             img=("organize.jpg", "Cartelle e gruppi di note"), narrow=True),
+             img=("pdf-workbook.jpg", "Soluzioni scritte a mano ed evidenziature su un eserciziario PDF"),
+             tiles=[([("pdf-contents.jpg", "La finestra Naviga con Sommario e Panoramica, con i capitoli di un eserciziario PDF")], "Capitoli, segnalibri e tutte le pagine, in una finestra", "Naviga: Sommario e Panoramica insieme."),
+                    ([("pdf-dark.jpg", "Una slide di una lezione resa scura, con un evidenziatore e note a lato scritte a mano")], "PDF scuri di sera", "Scurisci i PDF rende scure le slide bianche, senza toccare il file.")]),
+        dict(h="Leggi, cerca, organizza.", square=True,
+             tiles=[([("read.jpg", "Modalità lettura con l'aspetto Carta e la finestra Lettura aperta")], "Leggi senza fatica", ""),
+                    ([("find-handwriting.jpg", "La ricerca di space trova la parola tre volte negli appunti scritti a mano")], "Cerca nella scrittura a mano", ""),
+                    ([("organize.jpg", "Cartelle e gruppi di note")], "Organizzato a modo tuo", "")]),
         dict(h="Sync che funziona e basta.",
              p=["Le tue note su iPad, iPhone e Mac con il tuo iCloud Drive: niente iscrizione, niente da ospitare, niente da pagare.",
                 "Sulla stessa Wi‑Fi o hotspot, una modifica arriva in circa un secondo, anche sulla pagina aperta."],
-             img=("sync.jpg", "Il pannello di sync con un iPhone vicino"), narrow=True,
+             img=("sync-panel.jpg", "Il pannello di sync con un iPhone vicino"),
              phones=[("hero-phone.jpg", "Una nota su iPhone"), ("phone-dark.jpg", "La stessa nota in modalità scura su iPhone"),
                      ("phone-venice.jpg", "Una foto con una didascalia scritta a mano su iPhone")]),
     ],
@@ -138,14 +138,20 @@ IT = dict(
                       ("Scarabocchia per cancellare", "Scarabocchia sopra qualcosa e sparisce."),
                       ("Doppio tocco di Apple Pencil", "La gomma o l'ultimo strumento, come impostato nelle impostazioni di Apple Pencil dell'iPad."),
                       ("Dito o mouse", "Scrivi anche senza Apple Pencil."),
+                      ("Scrivi con la tastiera ovunque", "Caselle di testo ovunque sulla pagina, o una pagina intera di testo in Modalità testo."),
+                      ("Evidenziatore, in tre modi", "A mano libera, lungo una linea dritta, o riempiendo una forma che hai disegnato, nella tonalità che scegli."),
                       ("Livelli", "Porta immagini, testo o inchiostro preso con il lazo sopra gli altri, o mandali sotto.")]),
         ("PDF", [("Note a lato", "Spazio accanto a ogni slide per le tue note."),
                  ("Capitoli e segnalibri", "Nel Sommario, e tenuti quando condividi come PDF."),
-                 ("Modalità lettura", "Pagine affiancate, come un libro, con la ricerca."),
+                 ("Modalità lettura", "Carta, E-ink o Notte, più calda o più scura, senza barra. Pagine affiancate, con la ricerca."),
+                 ("Libri", "I libri EPUB diventano note, con i loro capitoli e link."),
+                 ("Note da altre app", "I file di Goodnotes, Notability e Xournal++ arrivano con la scrittura a mano come inchiostro modificabile."),
                  ("PDF scuri", "Le slide bianche diventano scure di sera."),
                  ("Copie PDF in File", "Ogni nota può tenere un PDF di sé, leggibile ovunque.")]),
         ("Trovare e organizzare", [("Cerca ovunque", "Cartelle, note e le parole dentro: digitate, nei PDF, scritte a mano."),
                                    ("Link tra note", "Scrivi >> per collegare una nota, un gruppo o un segnalibro."),
+                                   ("Naviga", "Sommario e tutte le pagine in una finestra. Tieni premuto un punto per aggiungere un segnalibro o un link."),
+                                   ("Seleziona più note", "Sposta o elimina molte note insieme."),
                                    ("Widget", "La tua ultima nota, o tutte, nella schermata Home."),
                                    ("Cestino", "Le note eliminate aspettano 60 giorni, su ogni dispositivo.")]),
         ("Ovunque", [("iPad, iPhone e Mac", "La stessa app e gli stessi strumenti su ognuno."),
@@ -197,23 +203,21 @@ def page(t):
             cells = []
             for imgs, h, p in c["tiles"]:
                 pics = "".join(f'<img class="shot" src="{img(s)}" alt="{e(a)}" loading="lazy">' for s, a in imgs)
-                cells.append(f'<figure><div class="pics{" split" if len(imgs) == 2 else ""}">{pics}</div><figcaption><h3>{e(h)}</h3><p>{e(p)}</p></figcaption></figure>')
-            tiles = f'\n    <div class="tiles n{len(cells)}">{"".join(cells)}</div>'
-        phones = ""
-        if c.get("phones"):
-            phones = '\n    <div class="phones">' + "".join(
+                cells.append(f'<figure><div class="pics{" split" if len(imgs) == 2 else ""}">{pics}</div><figcaption><h3>{e(h)}</h3></figcaption></figure>')
+            tiles = f'\n    <div class="tiles n{len(cells)}{" square" if c.get("square") else ""}">{"".join(cells)}</div>'
+        src, alt = c.get("img", ("", ""))
+        main = f'<img class="shot hero-shot{' narrow' if c.get('narrow') else ''}" src="{img(src)}" alt="{e(alt)}" loading="lazy">' if src else ""
+        if c.get("phones"):                                      # one compact row: the picture, then the phones (owner 2026-12-11)
+            main = '<div class="row">' + f'<img class="shot panel" src="{img(src)}" alt="{e(alt)}" loading="lazy">' + "".join(
                 f'<img class="shot phone" src="{img(s)}" alt="{e(a)}" loading="lazy">' for s, a in c["phones"]) + '</div>'
-        paras = "".join(f"<p>{e(p)}</p>" for p in c["p"])
-        src, alt = c["img"]
         chapters.append(f'''<section class="chapter{'' if i % 2 else ' alt'}">
   <div class="inner">
     <h2>{e(c["h"])}</h2>
-    <div class="copy">{paras}</div>
-    <img class="shot hero-shot{' narrow' if c.get('narrow') else ''}" src="{img(src)}" alt="{e(alt)}" loading="lazy">{tiles}{phones}
+    {main}{tiles}
   </div>
 </section>''')
 
-    private = "".join(f"<div><h3>{e(h)}</h3><p>{e(p)}</p></div>" for h, p in t["private"])
+    private = "".join(f"<div><h3>{e(h)}</h3></div>" for h, p in t["private"])
     groups = "".join(
         f'<div class="group"><h3>{e(name)}</h3><ul>' + "".join(f"<li><strong>{e(h)}</strong><span>{e(p)}</span></li>" for h, p in rows)
         + "</ul></div>" for name, rows in t["groups"])
@@ -263,16 +267,25 @@ def page(t):
   </div>
 </nav>
 
-<header class="hero">
-  <img class="app-icon" src="{up}icon.png" alt="" width="112" height="112">
-  <h1>{e(t["h1"])}</h1>
-  <p class="sub">{e(t["sub"])}</p>
-  {badge}
-  <div class="devices">
-    <img class="shot" src="{img("hero-ipad.jpg")}" alt="{e(t["hero_alt"][0])}">
-    <img class="shot phone" src="{img("hero-phone.jpg")}" alt="{e(t["hero_alt"][1])}">
+<header class="hero photo">
+  <img class="photo" src="{img("hero-photo.jpg")}" alt="{e(t["photo_alt"])}" width="2400" height="1500">
+  <div class="over">
+    <h1>{e(t["h1"])}</h1>
+    <p class="sub">{e(t["sub"])}</p>
+    <a class="badge" href="{t["store"]}"><img src="{up}img/app-store-white-{t["badge"]}.svg" alt="{e(t["badge_alt"])}" width="156" height="52"></a>
   </div>
 </header>
+
+<section class="chapter alt devices-band">
+  <div class="inner">
+    <h2>{e(t["devices_h"])}</h2>
+    <div class="lineup">
+      <div class="mac"><div class="lid"><div class="screen"><img src="{img("mac-lab01.jpg")}" alt="{e(t["lineup_alt"][0])}" loading="lazy"><i class="notch"></i></div></div><div class="base"></div></div>
+      <div class="ipad"><div class="screen"><img src="{img("ipad-lab01.jpg")}" alt="{e(t["lineup_alt"][1])}" loading="lazy"></div></div>
+      <div class="iphone"><div class="screen"><img src="{img("phone-lab01.jpg")}" alt="{e(t["lineup_alt"][2])}" loading="lazy"><i class="island"></i></div></div>
+    </div>
+  </div>
+</section>
 
 {chr(10).join(chapters)}
 
@@ -286,7 +299,6 @@ def page(t):
 <section class="included" id="features">
   <div class="inner">
     <h2>{e(t["list_h"])}</h2>
-    <p class="lead">{e(t["list_p"])}</p>
     <div class="groups">{groups}</div>
   </div>
 </section>
