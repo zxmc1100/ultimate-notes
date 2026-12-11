@@ -27,7 +27,7 @@
 ## Pages
 
 - [Home](https://zxmc1100.github.io/ultimate-notes/): features and questions
-- [Note apps for iPad, compared](https://zxmc1100.github.io/ultimate-notes/compare/): price, in-app purchases and privacy labels of Ultimate Notes, Apple Notes, Goodnotes, Notability, Noteful, OneNote, Freenotes and CollaNote
+- [Note apps for iPad, compared](https://zxmc1100.github.io/ultimate-notes/compare/): Ultimate Notes or Apple Notes, Goodnotes, Notability, Noteful, OneNote, Freenotes, CollaNote
 - [Italiano](https://zxmc1100.github.io/ultimate-notes/it/)
 - [Support](https://zxmc1100.github.io/ultimate-notes/support.html)
 - [Privacy](https://zxmc1100.github.io/ultimate-notes/privacy.html)

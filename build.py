@@ -320,99 +320,62 @@ def page(t):
 '''
 
 
-# The comparison page: only what each app's own App Store page says (price, in-app purchases, privacy label), with the
-# date it was read. Re-read apps.apple.com/<us|it>/app/id<ID> before changing a fact, and update CHECKED.
-CHECKED = {"en": "11 December 2026", "it": "11 dicembre 2026"}
-LABELS = {"en": {"none": "Data Not Collected", "track": "Data Used to Track You", "linked": "Data Linked to You", "not": "Data Not Linked to You"},
-          "it": {"none": "Nessun dato raccolto", "track": "Dati utilizzati per monitorarti", "linked": "Dati collegati a te", "not": "Dati non collegati a te"}}
-# (name, App Store id, privacy label parts, {lang: (download, sold inside, ultimate-notes-or-this paragraph)})
-APPS = [
-    ("Ultimate Notes", 6821194922, ["none"], {
-        "en": ("Free", "Nothing: every feature is included", None),
-        "it": ("Gratis", "Niente: ogni funzione è inclusa", None)}),
-    ("Apple Notes", 1110145109, ["linked", "not"], {
-        "en": ("Free, comes with iPad, iPhone and Mac", "Nothing",
-               "Apple Notes comes with every iPad, iPhone and Mac, mixes typed notes, checklists and drawings, and is on Apple Watch too. Ultimate Notes is made for handwriting: pages that grow as you write, PDFs and lecture slides turned into pages with room for side notes, chapters and bookmarks, and Read mode. Both are free, with no ads, and sync through iCloud."),
-        "it": ("Gratis, inclusa in iPad, iPhone e Mac", "Niente",
-               "Note di Apple è inclusa in ogni iPad, iPhone e Mac, mescola testo, liste e disegni, e c'è anche su Apple Watch. Ultimate Notes è fatta per scrivere a mano: pagine che crescono mentre scrivi, PDF e slide delle lezioni trasformati in pagine con spazio per le note a lato, capitoli e segnalibri, e la Modalità lettura. Entrambe sono gratis, senza pubblicità, e si sincronizzano con iCloud.")}),
-    ("Goodnotes", 1444383602, ["track", "not"], {
-        "en": ("Free", "Subscriptions and a one-time upgrade: Essential $11.99 a year, Pro $35.99 a year, one-time $28.99, AI Pass $9.99 a month",
-               "Goodnotes is the best-known handwriting app, with AI features and templates and stickers in its own store; its free download comes with paid plans. Ultimate Notes has no plans: everything is free. Switching? Ultimate Notes opens .goodnotes files, and your handwriting stays ink you can edit."),
-        "it": ("Gratis", "Abbonamenti e un acquisto unico, più modelli e adesivi in vendita",
-               "Goodnotes è l'app per scrivere a mano più conosciuta, con funzioni di IA e modelli e adesivi nel suo negozio; il download gratuito ha piani a pagamento. Ultimate Notes non ha piani: è tutto gratis. Vuoi cambiare? Ultimate Notes apre i file .goodnotes, e la tua scrittura resta inchiostro modificabile.")}),
-    ("Notability", 360593530, ["track", "linked", "not"], {
-        "en": ("Free", "Lite, Plus and Pro plans, from $5.99 to $99.99",
-               "Notability records audio while you write, with live transcripts, and has Lite, Plus and Pro plans. If you record lectures, it does what Ultimate Notes doesn't. If you don't, Ultimate Notes gives you handwriting, PDFs, search and sync for free, and opens Notability's .note files."),
-        "it": ("Gratis", "Piani Lite, Plus e Pro, da 6,99 € a 99,99 €",
-               "Notability registra l'audio mentre scrivi, con trascrizioni dal vivo, e ha i piani Lite, Plus e Pro. Se registri le lezioni, fa quello che Ultimate Notes non fa. Se no, Ultimate Notes ti dà scrittura a mano, PDF, ricerca e sync gratis, e apre i file .note di Notability.")}),
-    ("Noteful", 1587904334, ["not"], {
-        "en": ("Free", "Noteful Pro, lifetime: $6.99",
-               "Noteful is a free download with Pro for $6.99 once, and its privacy label says the data it collects isn't linked to you. Ultimate Notes has nothing to unlock, and its label says Data Not Collected."),
-        "it": ("Gratis", "Noteful Pro, a vita: 7,99 €",
-               "Noteful è un download gratuito con Pro a 7,99 € una volta, e la sua etichetta privacy dice che i dati raccolti non sono collegati a te. Ultimate Notes non ha niente da sbloccare, e la sua etichetta dice Nessun dato raccolto.")}),
-    ("Microsoft OneNote", 410395246, ["linked"], {
-        "en": ("Free, with a Microsoft account", "Microsoft 365 subscriptions, from $9.99",
-               "OneNote is part of Microsoft 365, runs on Windows and Android too, and you sign in with a Microsoft account. Ultimate Notes runs on Apple devices only and needs no account: your notes sync through your own iCloud Drive."),
-        "it": ("Gratis, con un account Microsoft", "Abbonamenti Microsoft 365, da 10,00 €",
-               "OneNote fa parte di Microsoft 365, funziona anche su Windows e Android, e si accede con un account Microsoft. Ultimate Notes funziona solo sui dispositivi Apple e non chiede account: le note si sincronizzano con il tuo iCloud Drive.")}),
-    ("Freenotes", 6464237904, ["track", "not"], {
-        "en": ("Free", "Weekly, yearly and lifetime plans (from $1.99 a week to $39.99 a year, lifetime $29.99) and Remove Ads $29.99",
-               "Freenotes is a free download with weekly, yearly and lifetime plans, and sells a purchase that removes its ads. Ultimate Notes has no ads and nothing to buy."),
-        "it": ("Gratis", "Piani settimanali, mensili, annuali e a vita (da 1,49 € a settimana; a vita 21,49 €) e un acquisto per togliere la pubblicità",
-               "Freenotes è un download gratuito con piani settimanali, annuali e a vita, e vende un acquisto che toglie la pubblicità. Ultimate Notes non ha pubblicità e niente da comprare.")}),
-    ("CollaNote", 1540956268, ["not"], {
-        "en": ("Free", "Premium, lifetime: $13.90",
-               "CollaNote offers 25+ pens and a lifetime Premium for $13.90. Ultimate Notes is free with every feature."),
-        "it": ("Gratis", "Premium a vita: 14,90 €",
-               "CollaNote offre più di 25 penne e un Premium a vita a 14,90 €. Ultimate Notes è gratis con ogni funzione.")}),
+# The comparison page: short answers, one per app, only what each app's own App Store page says (no prices).
+# Re-read apps.apple.com/<us|it>/app/id<ID> before changing a fact, and update CHECKED.
+CHECKED = {"en": "December 2026", "it": "dicembre 2026"}
+APPS = [  # (name, {lang: Ultimate Notes or this?})
+    ("Apple Notes", {
+        "en": "Apple Notes comes with every iPad, iPhone and Mac, mixes typed notes, checklists and drawings, and is on Apple Watch too. Ultimate Notes is made for handwriting: pages that grow as you write, PDFs and lecture slides turned into pages with room for side notes, chapters and bookmarks, and Read mode. Both are free, with no ads, and sync through iCloud.",
+        "it": "Note di Apple è inclusa in ogni iPad, iPhone e Mac, mescola testo, liste e disegni, e c'è anche su Apple Watch. Ultimate Notes è fatta per scrivere a mano: pagine che crescono mentre scrivi, PDF e slide delle lezioni trasformati in pagine con spazio per le note a lato, capitoli e segnalibri, e la Modalità lettura. Entrambe sono gratis, senza pubblicità, e si sincronizzano con iCloud."}),
+    ("Goodnotes", {
+        "en": "Goodnotes is the best-known handwriting app, with AI features, a store of templates and stickers, and paid plans. Ultimate Notes is free with every feature. Switching? Ultimate Notes opens .goodnotes files, and your handwriting stays ink you can edit.",
+        "it": "Goodnotes è l'app per scrivere a mano più conosciuta, con funzioni di IA, un negozio di modelli e adesivi, e piani a pagamento. Ultimate Notes è gratis con ogni funzione. Vuoi cambiare? Ultimate Notes apre i file .goodnotes, e la tua scrittura resta inchiostro modificabile."}),
+    ("Notability", {
+        "en": "Notability records audio while you write, with transcripts, and has paid plans. If you record lectures, it does what Ultimate Notes doesn't. If you don't, Ultimate Notes gives you handwriting, PDFs, search and sync for free, and opens Notability's .note files.",
+        "it": "Notability registra l'audio mentre scrivi, con le trascrizioni, e ha piani a pagamento. Se registri le lezioni, fa quello che Ultimate Notes non fa. Se no, Ultimate Notes ti dà scrittura a mano, PDF, ricerca e sync gratis, e apre i file .note di Notability."}),
+    ("Noteful", {
+        "en": "Noteful is a free download with a paid Pro upgrade. Ultimate Notes has nothing to unlock and collects no data.",
+        "it": "Noteful è un download gratuito con un aggiornamento Pro a pagamento. Ultimate Notes non ha niente da sbloccare e non raccoglie dati."}),
+    ("Microsoft OneNote", {
+        "en": "OneNote is part of Microsoft 365, runs on Windows and Android too, and you sign in with a Microsoft account. Ultimate Notes runs on Apple devices only and needs no account: your notes sync through your own iCloud Drive.",
+        "it": "OneNote fa parte di Microsoft 365, funziona anche su Windows e Android, e si accede con un account Microsoft. Ultimate Notes funziona solo sui dispositivi Apple e non chiede account: le note si sincronizzano con il tuo iCloud Drive."}),
+    ("Freenotes", {
+        "en": "Freenotes is a free download with paid plans and ads. Ultimate Notes has no ads and nothing to buy.",
+        "it": "Freenotes è un download gratuito con piani a pagamento e pubblicità. Ultimate Notes non ha pubblicità e niente da comprare."}),
+    ("CollaNote", {
+        "en": "CollaNote offers 25+ pens and a paid Premium. Ultimate Notes is free with every feature.",
+        "it": "CollaNote offre più di 25 penne e un Premium a pagamento. Ultimate Notes è gratis con ogni funzione."}),
 ]
 COMPARE = {
-    "en": dict(path="compare/", up="../", lang="en", other=("Italiano", "it/compare/"), home="",
-               title="Free note apps for iPad compared: Ultimate Notes, Goodnotes, Notability, Apple Notes, OneNote",
-               description="Ultimate Notes, Apple Notes, Goodnotes, Notability, Noteful, OneNote, Freenotes and CollaNote side by side: what each costs, sells inside the app and says on its App Store privacy label.",
+    "en": dict(path="compare/", lang="en", other=("Italiano", "it/compare/"), home="",
+               title="Ultimate Notes or Goodnotes, Notability, Apple Notes, OneNote? Note apps for iPad compared",
+               description="How Ultimate Notes, the free handwriting app with no ads and no account, compares with Apple Notes, Goodnotes, Notability, Noteful, OneNote, Freenotes and CollaNote.",
                h1="Note apps for iPad, compared.",
-               lead="What each app costs, what it sells inside, and what its App Store privacy label says. Read from each app's own App Store page on {date} (US store, US dollars). Prices change: the App Store has today's.",
-               cols=("App", "Download", "Sold inside the app", "Privacy label"),
-               labels_h="What the privacy labels mean",
-               labels=[("none", "the developer collects nothing."), ("not", "data is collected but not tied to who you are."),
-                       ("linked", "data is tied to your identity."), ("track", "data is used to follow you across other companies' apps and websites.")],
-               labels_note="Each developer fills in its own label; Apple doesn't check it.",
+               lead="Ultimate Notes is free on iPad, iPhone and Mac, with every feature, no ads and no account. Here is how it differs from the note apps people use most.",
                vs="Ultimate Notes or {name}?",
                move_h="Bring your notes",
                move="Ultimate Notes opens notebooks from Goodnotes (.goodnotes), Notability (.note) and Xournal++ (.xopp): pages, text and pictures come over, and your handwriting stays ink you can edit; a few extras may not. Export the notebook from the app you use now, then open the file with Ultimate Notes, or add a page and choose Import. From any other app, export a PDF and import it: you can write on every page.",
                get="Get Ultimate Notes, free", store=STORE,
-               legal="Goodnotes, Notability, Noteful, Microsoft OneNote, Microsoft 365, Freenotes, CollaNote and Xournal++ are trademarks of their owners. Ultimate Notes is not affiliated with them. Apple, iPad, iPhone, Mac and Apple Watch are trademarks of Apple Inc."),
-    "it": dict(path="it/compare/", up="../../", lang="it", other=("English", "compare/"), home="it/",
-               title="App per appunti gratis per iPad a confronto: Ultimate Notes, Goodnotes, Notability, Note di Apple, OneNote",
-               description="Ultimate Notes, Note di Apple, Goodnotes, Notability, Noteful, OneNote, Freenotes e CollaNote a confronto: quanto costa ognuna, cosa vende nell'app e cosa dice la sua etichetta privacy su App Store.",
+               legal="Based on each app's App Store page, {date}. Goodnotes, Notability, Noteful, Microsoft OneNote, Microsoft 365, Freenotes, CollaNote and Xournal++ are trademarks of their owners; Ultimate Notes is not affiliated with them. Apple, iPad, iPhone, Mac and Apple Watch are trademarks of Apple Inc."),
+    "it": dict(path="it/compare/", lang="it", other=("English", "compare/"), home="it/",
+               title="Ultimate Notes o Goodnotes, Notability, Note di Apple, OneNote? App per appunti su iPad a confronto",
+               description="Come si confronta Ultimate Notes, l'app gratuita per scrivere a mano senza pubblicità e senza account, con Note di Apple, Goodnotes, Notability, Noteful, OneNote, Freenotes e CollaNote.",
                h1="App per appunti su iPad, a confronto.",
-               lead="Quanto costa ogni app, cosa vende al suo interno e cosa dice la sua etichetta privacy su App Store. Letto dalla pagina App Store di ogni app l'{date} (App Store italiano, euro). I prezzi cambiano: App Store ha quelli di oggi.",
-               cols=("App", "Download", "In vendita nell'app", "Etichetta privacy"),
-               labels_h="Cosa vogliono dire le etichette privacy",
-               labels=[("none", "lo sviluppatore non raccoglie niente."), ("not", "i dati sono raccolti ma non collegati a chi sei."),
-                       ("linked", "i dati sono collegati alla tua identità."), ("track", "i dati servono a seguirti tra app e siti web di altre aziende.")],
-               labels_note="Ogni sviluppatore compila la propria etichetta; Apple non la verifica.",
+               lead="Ultimate Notes è gratis su iPad, iPhone e Mac, con ogni funzione, senza pubblicità e senza account. Ecco in cosa è diversa dalle app per appunti più usate.",
                vs="Ultimate Notes o {name}?",
                move_h="Porta le tue note",
                move="Ultimate Notes apre i quaderni di Goodnotes (.goodnotes), Notability (.note) e Xournal++ (.xopp): pagine, testo e immagini arrivano con loro, e la tua scrittura resta inchiostro modificabile; qualche extra può mancare. Esporta il quaderno dall'app che usi ora, poi apri il file con Ultimate Notes, o aggiungi una pagina e scegli Importa. Da qualsiasi altra app, esporta un PDF e importalo: puoi scrivere su ogni pagina.",
                get="Scarica Ultimate Notes, gratis", store="https://apps.apple.com/it/app/id6821194922",
-               legal="Goodnotes, Notability, Noteful, Microsoft OneNote, Microsoft 365, Freenotes, CollaNote e Xournal++ sono marchi dei rispettivi proprietari. Ultimate Notes non è affiliata con loro. Apple, iPad, iPhone, Mac e Apple Watch sono marchi di Apple Inc."),
+               legal="In base alla pagina App Store di ogni app, {date}. Goodnotes, Notability, Noteful, Microsoft OneNote, Microsoft 365, Freenotes, CollaNote e Xournal++ sono marchi dei rispettivi proprietari; Ultimate Notes non è affiliata con loro. Apple, iPad, iPhone, Mac e Apple Watch sono marchi di Apple Inc."),
 }
 NAMES_IT = {"Apple Notes": "Note di Apple"}
 
 
 def compare_page(c):
-    lang, up = c["lang"], c["up"]
-    L = LABELS[lang]
-    cc = "us" if lang == "en" else "it"
+    lang, up = c["lang"], "../" * c["path"].count("/")
     name = lambda n: NAMES_IT.get(n, n) if lang == "it" else n
-    rows = "".join(
-        f'<tr{" class=me" if i == 0 else ""}><th scope="row"><a href="https://apps.apple.com/{cc}/app/id{aid}">{e(name(n))}</a></th>'
-        f'<td>{e(d[lang][0])}</td><td>{e(d[lang][1])}</td><td>{"<br>".join(e(L[k]) for k in lab)}</td></tr>'
-        for i, (n, aid, lab, d) in enumerate(APPS))
-    vs = [(c["vs"].format(name=name(n)), d[lang][2]) for n, _, _, d in APPS[1:]]
-    sections = "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in vs)
-    labels = "".join(f"<li><strong>{e(L[k])}</strong>: {e(v)}</li>" for k, v in c["labels"])
+    vs = [(c["vs"].format(name=name(n)), d[lang]) for n, d in APPS]
+    sections = "\n".join(f"<h2>{e(q)}</h2>\n<p>{e(a)}</p>" for q, a in vs)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                          for q, a in vs + [(c["move_h"], c["move"])]]}
@@ -439,20 +402,11 @@ def compare_page(c):
 <link rel="icon" href="{up}icon.png">
 </head>
 <body>
-<main class="compare">
+<main>
 <a class="brand" href="{up}{c["home"]}"><img src="{up}icon.png" alt="">Ultimate Notes</a>
 
 <h1>{e(c["h1"])}</h1>
-<p class="lead">{e(c["lead"].format(date=CHECKED[lang]))}</p>
-
-<div class="table"><table>
-<thead><tr>{"".join(f'<th scope="col">{e(h)}</th>' for h in c["cols"])}</tr></thead>
-<tbody>{rows}</tbody>
-</table></div>
-
-<h2>{e(c["labels_h"])}</h2>
-<ul>{labels}</ul>
-<p class="date">{e(c["labels_note"])}</p>
+<p class="lead">{e(c["lead"])}</p>
 
 {sections}
 
@@ -463,12 +417,11 @@ def compare_page(c):
 
 <hr>
 <nav><a href="{up}{c["other"][1]}" hreflang="{"it" if lang == "en" else "en"}">{e(c["other"][0])}</a><a href="{up}{c["home"]}">Ultimate Notes</a></nav>
-<p class="date">{e(c["legal"])}</p>
+<p class="date">{e(c["legal"].format(date=CHECKED[lang]))}</p>
 </main>
 </body>
 </html>
 """
-
 
 for t, out in ((EN, "index.html"), (IT, "it/index.html")):
     open(out, "w").write(page(t))
