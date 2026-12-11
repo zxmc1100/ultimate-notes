@@ -1,0 +1,33 @@
+# Ultimate Notes
+
+> Ultimate Notes is a free handwriting notes app for iPad, iPhone and Mac. Free with every feature: no ads, no subscription, no in-app purchases, no account. App Store privacy label: Data Not Collected. Notes sync through the user's own iCloud Drive.
+
+- Price: free (no in-app purchases)
+- Platforms: iPad and iPhone (iPadOS/iOS 18 or later), Mac (macOS 15 or later)
+- Languages: English, Italian, German, Spanish, French
+- Category: Productivity (handwritten notes, PDF annotation, study)
+- App Store: https://apps.apple.com/app/id6821194922
+
+## What it does
+
+- Handwriting with Apple Pencil, finger or mouse: pens, highlighter, eraser, lasso, ruler; hold the pen still for clean lines, circles and arrows; scribble to delete
+- Pages that grow down and to the right as you write
+- PDFs, lecture slides and EPUB books become pages to write on, with room beside each slide for side notes; chapters and bookmarks in Contents; Read mode shows pages side by side
+- Search finds words in typed text, in PDFs and in handwriting, read on the device
+- Text boxes and Text mode for typing on the page
+- Quick Notes, folders and groups; links between notes
+- Sync between iPad, iPhone and Mac through the user's own iCloud Drive; devices on the same Wi-Fi update in about a second
+- Imports Goodnotes (.goodnotes), Notability (.note) and Xournal++ (.xopp) notebooks with handwriting as editable ink
+- Share as PDF; widgets; Recycle Bin (60 days)
+
+## What it doesn't do
+
+- No audio recording, no AI features, no Windows or Android version
+
+## Pages
+
+- [Home](https://zxmc1100.github.io/ultimate-notes/): features and questions
+- [Note apps for iPad, compared](https://zxmc1100.github.io/ultimate-notes/compare/): price, in-app purchases and privacy labels of Ultimate Notes, Apple Notes, Goodnotes, Notability, Noteful, OneNote, Freenotes and CollaNote
+- [Italiano](https://zxmc1100.github.io/ultimate-notes/it/)
+- [Support](https://zxmc1100.github.io/ultimate-notes/support.html)
+- [Privacy](https://zxmc1100.github.io/ultimate-notes/privacy.html)
