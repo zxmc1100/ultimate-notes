@@ -46,8 +46,9 @@ p { margin: 0; }
 /* The hero: the icon, one sentence, the badge, the devices. */
 .hero { text-align: center; padding: 72px 22px 120px; overflow: hidden; }
 .app-icon { display: block; margin: 0 auto 28px; border-radius: 22.37%; box-shadow: 0 0 0 0.5px var(--hairline); }
-.hero h1 { font-size: clamp(44px, 7.2vw, 80px); line-height: 1.05; letter-spacing: -0.015em; max-width: 13ch; margin: 0 auto; }
+.hero h1 { font-size: clamp(44px, 7.2vw, 80px); line-height: 1.05; letter-spacing: -0.015em; max-width: 20ch; margin: 0 auto; }
 .sub { color: var(--secondary); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.33; letter-spacing: 0.005em; margin: 18px auto 0; max-width: 34ch; }
+.hero .sub { max-width: 40em; }
 .badge { display: inline-block; margin-top: 30px; }
 .badge img { display: block; width: 156px; height: 52px; }
 .devices { position: relative; max-width: 980px; margin: 64px auto 0; padding-right: 8%; }
