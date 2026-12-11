@@ -40,6 +40,15 @@
     </div>
   </div>
 </nav>
+<script>
+(() => {  // the bar clear over the photo, solid once the page scrolls past it
+  const bar = document.querySelector(".bar"); bar.classList.add("clear");
+  addEventListener("DOMContentLoaded", () => {
+    const hero = document.querySelector(".hero.photo"), set = () => bar.classList.toggle("clear", hero.getBoundingClientRect().bottom > 52);
+    addEventListener("scroll", set, { passive: true }); addEventListener("resize", set); set();
+  });
+})();
+</script>
 
 <header class="hero photo">
   <img class="photo" src="img/hero-photo.jpg" alt="Writing notes with Apple Pencil on iPad in Ultimate Notes" width="2400" height="1500">
@@ -85,7 +94,7 @@
 <section class="chapter">
   <div class="inner">
     <h2>Sync that just works.</h2>
-    <div class="row"><img class="shot panel" src="img/sync-panel.jpg" alt="The sync panel listing an iPhone nearby" loading="lazy"><img class="shot phone" src="img/hero-phone.jpg" alt="A note on iPhone" loading="lazy"><img class="shot phone" src="img/phone-dark.jpg" alt="The same note in dark mode on iPhone" loading="lazy"><img class="shot phone" src="img/phone-venice.jpg" alt="A photo with a handwritten caption on iPhone" loading="lazy"></div>
+    <img class="shot hero-shot narrow" src="img/sync-panel.jpg" alt="The sync panel listing an iPhone nearby" loading="lazy">
   </div>
 </section>
 

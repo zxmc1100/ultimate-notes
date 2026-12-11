@@ -192,3 +192,18 @@ hr { border: 0; border-top: 0.5px solid var(--separator); margin: 48px 0; }
 .tiles.square { margin-top: 56px; }
 .tiles.square .pics { aspect-ratio: 1; }
 .tiles.square img[src$="organize.jpg"] { object-position: center top; }
+/* Full screen, like italianistore.com (owner 2026-12-11): the photo fills the window, the bar floats over it, clear with
+   white words until the page scrolls past the photo; the words at the bottom over a dark fade. */
+html:has(body.home) { scroll-padding-top: 52px; }
+body.home .bar { position: fixed; left: 0; right: 0; transition: background-color 0.3s, border-color 0.3s; }
+body.home .bar.clear { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.home .bar.clear .name, body.home .bar.clear .links a:not(.get) { color: #fff; }
+.hero.photo { height: 100vh; height: 100svh; min-height: 560px; }
+.hero.photo img.photo { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 35%; }
+.hero.photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), transparent 18%, transparent 45%, rgba(0, 0, 0, 0.85));
+}
+.hero.photo .over { z-index: 1; bottom: 7%; }
+@media (max-width: 734px) { .hero.photo img.photo { object-position: 72% 40%; } }
+.hero-shot[src$="sync-panel.jpg"] { max-width: 380px; }

@@ -37,9 +37,7 @@ EN = dict(
         dict(h="Sync that just works.",
              p=["Your notes on iPad, iPhone and Mac through your own iCloud Drive: no sign-up, nothing to host, nothing to pay.",
                 "On the same Wi‑Fi or hotspot, a change arrives in about a second, even on the page you have open."],
-             img=("sync-panel.jpg", "The sync panel listing an iPhone nearby"),
-             phones=[("hero-phone.jpg", "A note on iPhone"), ("phone-dark.jpg", "The same note in dark mode on iPhone"),
-                     ("phone-venice.jpg", "A photo with a handwritten caption on iPhone")]),
+             img=("sync-panel.jpg", "The sync panel listing an iPhone nearby"), narrow=True),
     ],
     private_h="Your notes are yours.",
     private=[("No account.", "Nothing to sign up for, nothing to sign in to."),
@@ -121,9 +119,7 @@ IT = dict(
         dict(h="Sync che funziona e basta.",
              p=["Le tue note su iPad, iPhone e Mac con il tuo iCloud Drive: niente iscrizione, niente da ospitare, niente da pagare.",
                 "Sulla stessa Wi‑Fi o hotspot, una modifica arriva in circa un secondo, anche sulla pagina aperta."],
-             img=("sync-panel.jpg", "Il pannello di sync con un iPhone vicino"),
-             phones=[("hero-phone.jpg", "Una nota su iPhone"), ("phone-dark.jpg", "La stessa nota in modalità scura su iPhone"),
-                     ("phone-venice.jpg", "Una foto con una didascalia scritta a mano su iPhone")]),
+             img=("sync-panel.jpg", "Il pannello di sync con un iPhone vicino"), narrow=True),
     ],
     private_h="Le tue note sono tue.",
     private=[("Nessun account.", "Niente a cui iscriversi, niente in cui accedere."),
@@ -266,6 +262,15 @@ def page(t):
     </div>
   </div>
 </nav>
+<script>
+(() => {{  // the bar clear over the photo, solid once the page scrolls past it
+  const bar = document.querySelector(".bar"); bar.classList.add("clear");
+  addEventListener("DOMContentLoaded", () => {{
+    const hero = document.querySelector(".hero.photo"), set = () => bar.classList.toggle("clear", hero.getBoundingClientRect().bottom > 52);
+    addEventListener("scroll", set, {{ passive: true }}); addEventListener("resize", set); set();
+  }});
+}})();
+</script>
 
 <header class="hero photo">
   <img class="photo" src="{img("hero-photo.jpg")}" alt="{e(t["photo_alt"])}" width="2400" height="1500">
